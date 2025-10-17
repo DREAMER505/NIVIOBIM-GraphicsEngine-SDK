@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>GraphicsEngine</title></head><body><div id="app" style="position:absolute;width: 80%;height:80%;border: solid 1px black;left: 50%;top: 50%;transform: translate(-50%,-50%)"></div><div id="progress" style="position: absolute;bottom: 3rem;"><label>加载:</label><label id="showInfo"></label></div><script type="module">import * as GraphicsEngine from './core/viewer3D@2.1.0.module.js';
+    window.GraphicsEngine = GraphicsEngine;
+    import PluginPackage from './plugins/PluginPackage@2.1.0.module.js';
+    window.PluginPackage = PluginPackage;
+
+    const config = new GraphicsEngine.Config('模型名称',document.getElementById('app'));
+    config.setStaticPath('../public/models/');
+    //1:本地模式 
+    config.currentLoadType = GraphicsEngine.Config.LoadType.Local;
+    //2.SaaS模式
+    //config.currentLoadType = GraphicsEngine.Config.LoadType.SaaS;
+
+    const viewer3D = GraphicsEngine.Viewer3D.Initializer(config,ProgressInfo,ErrorInfo);
+    window.viewer3D = viewer3D;
+    const infoShow = document.getElementById('showInfo');
+
+    function ProgressInfo(progress) {
+        if(progress.loadType === "STREAM"){
+            if(progress.status === 'close'){
+                infoShow.innerText = '加载完成';
+            }else{
+                infoShow.innerText = '';
+                infoShow.innerText = `共:${progress.total}，名称:${progress.name},状态:${progress.loaded}，进度：${parseInt((progress.loaded/progress.total)*100) }%`;
+            }
+        }else{
+            if(progress.status === 'loading'){
+                infoShow.innerText = progress.value;
+            }else if(progress.status === 'disposing'){
+                infoShow.innerText = '数据解析中...';
+            }else{
+                infoShow.innerText = '完成';
+            }
+        }
+    }
+    function ErrorInfo(error) {
+        console.error(error);
+    }</script></body></html>
