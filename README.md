@@ -1,8 +1,8 @@
-# NIVIOBIM-GraphicsEngine
+# NIVIOBIM-GraphicsEngine-SDK
 
 ## 项目简介
 
-NIVIOBIM-GraphicsEngine 是北京逆维悦动科技有限公司开发的高性能 WebGL 图形渲染引擎，专门用于 BIM 模型的轻量化可视化。该引擎基于 Three.js 构建，提供了完整的 3D 渲染解决方案，支持大规模 BIM 模型的流式加载、高性能渲染和丰富的交互功能。
+NIVIOBIM-GraphicsEngine-SDK 是北京逆维悦动科技有限公司开发的高性能 WebGL 图形渲染引擎，专门用于 BIM 模型的轻量化可视化。该引擎基于 Three.js 构建，提供了完整的 3D 渲染解决方案，支持大规模 BIM 模型的流式加载、高性能渲染和丰富的交互功能。
 
 **重要说明**：这是一个纯图形库，专注于 3D 渲染和数据处理，不包含任何 UI 组件。开发者需要基于此库自行构建用户界面。
 
